@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lauf-Adventskalender</title>
+<style>
+:root{--pine:#0f3326;--pine2:#174733;--red:#b3202a;--red2:#8e1620;--gold:#f2c75c;--snow:#fffaf0;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--pine);color:var(--snow);font-family:"Palatino Linotype",Palatino,Georgia,serif;line-height:1.4;background-image:radial-gradient(circle at 50% -10%,var(--pine2),var(--pine) 60%)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(3px 3px at 90px 120px,#fff,transparent),radial-gradient(2px 2px at 160px 60px,#fff,transparent),radial-gradient(2px 2px at 60px 180px,#fff,transparent);background-size:200px 200px;opacity:.6;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:30px 200px}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}.door{transition:none!important}}
+main{position:relative;z-index:1;max-width:30rem;margin:0 auto;padding:.25rem 1rem 2.5rem}
+h1{font-size:clamp(1.9rem,8vw,2.5rem);font-weight:700;line-height:1.1;letter-spacing:.01em;margin:-3rem 0 0;text-align:center;color:var(--gold);background:linear-gradient(180deg,#ffeaa8,#f2c75c 55%,#d9a63a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(242,199,92,.35))}
+.lights{position:relative;z-index:2;max-width:30rem;margin:0 auto;pointer-events:none}
+.lights svg{display:block;width:100%;height:auto;overflow:visible}
+.bu{animation:tw 2.4s ease-in-out infinite}
+.bu circle{filter:drop-shadow(0 0 3px currentColor)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.bu{animation:none}}
+.orn{display:flex;align-items:center;gap:.6rem;color:var(--gold);margin:.5rem auto 1.3rem;max-width:18rem}
+.orn span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn span:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-bottom:1.1rem}
+.sum{border:2px solid var(--gold);border-radius:14px;padding:.8rem;background:rgba(0,0,0,.2)}
+.wt{color:var(--gold);font-weight:700;margin-bottom:.45rem}
+.big{font-size:2.2rem;font-weight:700;line-height:1;color:var(--gold)}
+.big small{font-size:1rem;font-weight:400;color:var(--snow);opacity:.8}
+.of{opacity:.8;font-size:.85rem;margin-top:.15rem}
+.bar{height:12px;background:rgba(255,255,255,.18);border-radius:8px;margin:.7rem 0 .5rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--red) 0 10px,var(--snow) 10px 20px);transition:width .5s}
+.stats{display:flex;flex-direction:column;gap:.35rem;margin:.6rem 0;font-size:.85rem}
+.stats>div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(242,199,92,.3);padding-bottom:.3rem}
+.stats>div>span:first-child{opacity:.8}
+.stats b{color:var(--gold);font-size:1.2rem}
+#msg{font-size:.82rem;line-height:1.35;margin-top:.4rem}
+#msg:empty{display:none}
+.wr{margin-bottom:.6rem;font-size:.85rem}
+.wr b{color:var(--gold);font-size:1.1rem}
+.wr .bar{height:7px;margin:.25rem 0 0}
+.tc{display:grid;grid-template-columns:repeat(3,1fr);padding:.7rem .3rem;margin-bottom:1.1rem;text-align:center}
+.tcc{padding:0 .35rem;border-left:1px solid rgba(242,199,92,.3)}
+.tcc:first-child{border-left:0}
+.tc .wt{font-size:.75rem;line-height:1.2;min-height:1.8rem;display:flex;align-items:center;justify-content:center;margin-bottom:.3rem}
+.tv{font-weight:700;color:var(--gold);font-size:1.6rem;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap}
+.tv small{font-size:.8rem;color:var(--snow);opacity:.8;font-weight:400}
+#cd{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.strk.done{text-decoration:line-through;text-decoration-thickness:2px;opacity:.65}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#4fe08a;color:var(--pine);font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem}
+.d{position:relative;aspect-ratio:3/4;perspective:700px}
+.back,.door{position:absolute;inset:0;border-radius:8px}
+.back{background:linear-gradient(170deg,#1b5640,#0f3326);border:1px dashed rgba(242,199,92,.55);color:var(--snow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;box-shadow:inset 0 0 14px rgba(0,0,0,.35);text-align:center;padding:.3rem}
+.back .tg{font-size:.78rem}
+.back .ok{font-size:.78rem;font-weight:700;color:var(--gold)}
+.in{width:100%;max-width:5.5rem;font:inherit;font-size:1rem;text-align:center;padding:.4rem .2rem;border:2px solid var(--gold);border-radius:8px;background:var(--snow);color:var(--pine)}
+.bt{display:flex;gap:.3rem;width:100%;max-width:5.5rem}
+.bt button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:.4rem 0;cursor:pointer;background:var(--red);color:var(--snow);flex:1}
+.bt button.cl{flex:0 0 2rem;background:rgba(255,255,255,.15);color:var(--snow)}
+.in:focus-visible,button:focus-visible{outline:3px solid var(--snow);outline-offset:2px}
+.back.win{background:radial-gradient(circle at 50% 35%,#1f6a4b,#0b2a1e 75%);border:2px solid var(--gold);color:var(--gold);box-shadow:inset 0 0 0 4px #0b2a1e,inset 0 0 0 5px rgba(242,199,92,.7),0 0 10px rgba(242,199,92,.35)}
+.back.win::before,.back.win::after{content:"✦";position:absolute;font-size:.7rem;color:var(--gold)}
+.back.win::before{top:9px;left:11px}
+.back.win::after{bottom:9px;right:11px}
+.back .em{font-size:2.3rem;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.back .nm{font-size:.82rem;font-weight:700}
+.back.win .tg{color:var(--snow);font-size:.72rem}
+.back .ed{position:absolute;top:5px;right:5px;width:1.7rem;height:1.7rem;padding:0;border:1px solid rgba(242,199,92,.6);border-radius:50%;background:rgba(0,0,0,.35);color:var(--gold);font-size:.85rem;cursor:pointer}
+.door{background:linear-gradient(160deg,var(--red),var(--red2));border:2px solid var(--gold);padding:0;color:inherit;font:inherit;cursor:pointer;transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.3,1);backface-visibility:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.door::before{content:"";position:absolute;inset:6px;border:1px solid rgba(242,199,92,.6);border-radius:5px}
+.door::after{content:"";position:absolute;right:9px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.door b{font-size:2rem;color:var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.d.open .door{transform:rotateY(-118deg);pointer-events:none}
+.d.today .door{box-shadow:0 0 14px 3px var(--gold)}
+.d.lock .door{filter:saturate(.5) brightness(.65);cursor:not-allowed}
+.lk{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-style:normal;font-size:.9rem}
+.hint{opacity:.75;font-size:.85rem;margin:0;text-align:center}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"><svg viewBox="0 0 400 110"><path id="wire" d="M0,95 C0,40 20,12 60,12 Q95,46 130,12 Q165,46 200,12 Q235,46 270,12 Q305,46 340,12 C380,12 400,40 400,95" fill="none" stroke="#6b8f7c" stroke-width="1.5"/><g id="bulbs"></g></svg></div>
+<main>
+<h1>Lauf-Adventskalender</h1>
+<div class="orn" aria-hidden="true"><span></span>✦<span></span></div>
+<div class="top">
+<section class="sum" aria-live="polite">
+<div class="wt">Gesamt</div>
+<div class="big"><span id="tot">0</span> <small>km</small></div>
+<div class="of">von 300 km</div>
+<div class="bar"><i id="pb"></i></div>
+<div class="stats"><div><span>Tage geschafft</span><span><b id="dd">0</b> / 24</span></div><div><span>Noch offen</span><span><b id="rest">300</b> km</span></div><div><span>Bis Weihnachten</span><span><b id="xm">–</b> Tage</span></div></div>
+<div id="msg"></div>
+</section>
+<section class="sum"><div class="wt">Pro Woche</div><div id="wks"></div></section>
+</div>
+<section class="sum tc"><div class="tcc"><div class="wt">🔥 Serie</div><div class="tv"><span id="st">0</span><small>Tage</small></div></div><div class="tcc"><div class="wt" id="cl">Nächstes Türchen in</div><div class="tv" id="cd">--:--:--</div></div><div class="tcc"><div class="wt">Heute laufen</div><div class="tv" id="tk"></div></div></section>
+<div class="grid" id="grid"></div>
+<p class="hint">Tippe auf ein Türchen, trage direkt darin deine km ein und tippe auf OK. Schaffst du das Tagesziel, erscheint ein Weihnachtsmotiv.</p>
+</main>
+<script>
+(function(){
+var KEY="lauf-advent-2026",OK="lauf-advent-2026-open",data={},opened={},editing=0;
+try{var r=localStorage.getItem(KEY);if(r)data=JSON.parse(r)||{};var o=localStorage.getItem(OK);if(o)opened=JSON.parse(o)||{};}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(OK,JSON.stringify(opened));}catch(e){}}
+function calcToday(){var n=new Date();return (n.getMonth()===11&&n.getDate()<=24)?n.getDate():0;}
+var today=calcToday();
+function pad(n){return (n<10?"0":"")+n}
+function tick(){
+var n=new Date(),t=calcToday();
+var dl=Math.round((new Date(2026,11,24)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/86400000);
+$("xm").parentNode.innerHTML=dl>0?'<b id="xm">'+dl+'</b> '+(dl===1?'Tag':'Tage'):dl===0?'<b id="xm">Heute!</b>':'<b id="xm">🎄</b>';
+if(t!==today){today=t;render();}
+var start=new Date(2026,11,1),tgt=null,lab="Nächstes Türchen in";
+if(n<start){tgt=start;lab="Türchen 1 öffnet in";}
+else if(today>0&&today<24){tgt=new Date(2026,11,today+1);}
+else if(today===24){tgt=new Date(2026,11,25);lab="Kalender endet in";}
+$("cl").textContent=tgt?lab:"Frohe Weihnachten";
+if(!tgt){$("cd").textContent="🎄";return;}
+var s=Math.max(0,Math.floor((tgt-n)/1000)),dd=Math.floor(s/86400);
+$("cd").textContent=(dd?dd+"d ":"")+pad(Math.floor(s%86400/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
+}
+var $=function(i){return document.getElementById(i)};
+function unlocked(d){return Date.now()>=new Date(2026,11,d,0,0,0).getTime();}
+var M=[["🎄","Tannenbaum"],["⛄","Schneemann"],["🎅","Weihnachtsmann"],["🦌","Rentier"],["🔔","Glocke"],["🎁","Geschenk"],["⭐","Stern"],["🕯️","Kerze"],["🍪","Plätzchen"],["🧦","Nikolaussocke"],["❄️","Schneeflocke"],["🛷","Schlitten"],["🧤","Handschuhe"],["🍭","Zuckerstange"],["🧣","Winterschal"],["🦉","Eule"],["🍊","Mandarine"],["🏡","Lebkuchenhaus"],["🕊️","Friedenstaube"],["🎶","Weihnachtslied"],["☕","Kakao"],["🐧","Pinguin"],["🔥","Kaminfeuer"],["👼","Christkind"]];
+function fmt(n){return (Math.round(n*10)/10).toString().replace(".",",")}
+function render(){
+var h="",sum=0,dn=0,wk=[0,0,0];
+for(var d=1;d<=24;d++){
+var lock=!unlocked(d),v=lock?0:(data[d]||0),op=!lock&&(opened[d]||v>0),win=v>=d;
+sum+=v;wk[Math.floor((d-1)/8)]+=v;if(win)dn++;
+var c="d"+(op?" open":"")+(lock?" lock":"")+(d===today?" today":"");
+var back="",bc="back";
+if(lock){back="";}
+else if(win&&editing!==d){bc+=" win";back='<span class="em">'+M[d-1][0]+'</span><span class="nm">'+M[d-1][1]+'</span><span class="tg">'+fmt(v)+' km ★</span><button class="ed" data-d="'+d+'" aria-label="Kilometer für Türchen '+d+' ändern">✎</button>';}
+else{back='<span class="tg">Ziel '+d+' km</span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" placeholder="'+d+'" value="'+(v||"")+'" aria-label="Gelaufene km für Türchen '+d+'"><div class="bt"><button class="sv" data-d="'+d+'">OK</button><button class="cl" data-d="'+d+'" aria-label="Türchen zurücksetzen">✕</button></div>'+(v>0&&v<d?'<span class="ok">noch '+fmt(d-v)+' km</span>':'');}
+h+='<div class="'+c+'" data-t="'+d+'"><div class="'+bc+'"'+(op?'':' inert')+'>'+back+'</div><button class="door" data-d="'+d+'" aria-label="Türchen '+d+(lock?' (gesperrt)':'')+', Ziel '+d+' km"><b>'+d+'</b>'+(lock?'<i class="lk">🔒</i>':'')+'</button></div>';
+}
+$("grid").innerHTML=h;
+$("tot").textContent=fmt(sum);$("dd").textContent=dn;$("rest").textContent=fmt(Math.max(0,300-sum));
+$("pb").style.width=Math.min(100,sum/300*100)+"%";
+var wh="",WT=[36,100,164];
+for(var w=0;w<3;w++){wh+='<div class="wr"><div>Woche '+(w+1)+' <small style="opacity:.75">('+(w*8+1)+'.–'+(w*8+8)+'. Dez)</small></div><div><b>'+fmt(wk[w])+'</b> / '+WT[w]+' km</div><div class="bar"><i style="width:'+Math.min(100,wk[w]/WT[w]*100)+'%"></i></div></div>';}
+$("wks").innerHTML=wh;
+var last=today>0?today:(new Date().getMonth()===11?24:0);
+if(last>0&&last===today&&(data[today]||0)<today)last--;
+var st=0;for(var k=last;k>=1;k--){if((data[k]||0)>=k)st++;else break;}
+$("st").textContent=st;
+var tk=$("tk");
+if(today>0){var dn2=(data[today]||0)>=today;tk.innerHTML='<span class="strk'+(dn2?' done':'')+'">'+today+' km</span>'+(dn2?'<span class="chk" role="img" aria-label="geschafft">✓</span>':'');}
+else tk.textContent=new Date().getMonth()===11?"Fertig":"ab 1. Dez";
+var m="";
+$("msg").textContent=m;
+}
+function tile(d){return $("grid").querySelector('[data-t="'+d+'"]');}
+function save(d){
+if(!unlocked(d))return;
+var t=tile(d),v=parseFloat(String(t.querySelector(".in").value).replace(",","."));
+if(isNaN(v)||v<=0)v=d;
+data[d]=Math.round(v*10)/10;opened[d]=true;editing=0;persist();render();
+}
+$("grid").addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+var d=+b.getAttribute("data-d");
+if(b.classList.contains("door")){
+if(!unlocked(d)){$("msg").textContent="Türchen "+d+" öffnet sich am "+d+". Dezember um 0 Uhr.";return;}
+opened[d]=true;persist();
+var t=tile(d);t.classList.add("open");var bk=t.querySelector(".back");bk.removeAttribute("inert");
+setTimeout(function(){var i=bk.querySelector(".in");if(i)try{i.focus({preventScroll:true});}catch(x){i.focus();}},350);
+}else if(b.classList.contains("sv")){save(d);}
+else if(b.classList.contains("cl")){delete data[d];delete opened[d];editing=0;persist();render();}
+else if(b.classList.contains("ed")){editing=d;render();var i=tile(d).querySelector(".in");if(i)i.focus();}
+});
+$("grid").addEventListener("keydown",function(e){
+if(e.key==="Enter"&&e.target.classList.contains("in")){var t=e.target.closest("[data-t]");save(+t.getAttribute("data-t"));}
+});
+(function(){
+var wire=$("wire"),g=$("bulbs"),L=wire.getTotalLength(),N=26,col=["#ff4d4d","#ffd45e","#4fe08a","#bfe3ff"],NS="http://www.w3.org/2000/svg";
+for(var i=0;i<N;i++){var p=wire.getPointAtLength(L*(i+.5)/N),b=document.createElementNS(NS,"g");
+b.setAttribute("class","bu");b.style.color=col[i%4];b.style.animationDelay="-"+((i*0.53)%2.4).toFixed(2)+"s";
+b.innerHTML='<rect x="'+(p.x-2)+'" y="'+(p.y-1)+'" width="4" height="5" rx="1" fill="#8aa597"/><circle cx="'+p.x+'" cy="'+(p.y+8)+'" r="4.6" fill="currentColor"/>';
+g.appendChild(b);}
+})();
+render();tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
